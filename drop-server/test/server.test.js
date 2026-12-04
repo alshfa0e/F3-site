@@ -353,3 +353,9 @@ test('setup script is plain ASCII (Oracle console rejects other characters)', ()
   assert.ok(!/[^\x00-\x7F]/.test(t), 'non-ASCII character in cloud-init.yaml');
   assert.ok(!t.includes('PASTE_SERVER_CODE_HERE'), 'v2 needs nothing pasted in');
 });
+
+test('setup script is plain ASCII (Oracle console rejects other characters)', () => {
+  const t = fs.readFileSync(path.join(__dirname, '..', 'cloud-init.yaml'), 'utf8');
+  assert.ok(!/[^\x00-\x7F]/.test(t), 'non-ASCII character in cloud-init.yaml');
+  assert.equal((t.match(/PASTE_SERVER_CODE_HERE/g) || []).length, 1);
+});
