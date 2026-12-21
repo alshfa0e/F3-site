@@ -4,7 +4,47 @@
   var API = "https://f3-assistant.shataya.workers.dev/api/chat";
   var SITEKEY = "0x4AAAAAAG6PInycHT1j_Dxq";
   var WA = "https://wa.me/966540694040";
-  var BUSY = "تعذّر الرد الآن. تواصل مع فيصل مباشرة.";
+  var EN = document.documentElement.lang === "en";
+  var T = EN ? {
+    busy: "No reply is available right now. You can contact Faisal directly.",
+    verify: "The browser check did not complete. You can contact Faisal directly.",
+    limit: "This conversation has reached its message limit. You can contact Faisal directly to continue.",
+    waIntro: "Hello, this is a summary of my need from the f3.sa assistant:\n",
+    waRoute: "\nDirection: ",
+    need: "Your need",
+    route: "Direction",
+    mine: "Faisal's service: ",
+    market: "Outside Faisal's services",
+    best: ", best fit: ",
+    unclear: "Needs a conversation with Faisal",
+    waBtn: "Send the summary to Faisal on WhatsApp",
+  } : {
+    busy: "تعذّر الرد الآن. تواصل مع فيصل مباشرة.",
+    verify: "تعذّر التحقق من المتصفح. تواصل مع فيصل مباشرة.",
+    limit: "وصلنا حد الرسائل في هذه المحادثة. تواصل مع فيصل مباشرة ونكمل معك.",
+    waIntro: "السلام عليكم، هذا ملخص حاجتي من مساعد f3.sa:\n",
+    waRoute: "\nالتوجيه: ",
+    need: "ملخص حاجتك",
+    route: "التوجيه",
+    mine: "من خدمات فيصل: ",
+    market: "خارج خدماتي",
+    best: "، الأنسب: ",
+    unclear: "تحتاج توضيحاً مع فيصل",
+    waBtn: "أرسل الملخص لفيصل على واتساب",
+  };
+  // The server always names a service in Arabic; the English page shows its English name.
+  var SERVICE_EN = {
+    "قرارات التشغيل من بيانات المنشأة": "Operational decisions from business data",
+    "تطوير الأعمال": "Business development",
+    "تحسين الحضور الرقمي وتهيئة المنصات": "Digital presence and platform setup",
+    "دراسات الجدوى": "Feasibility studies",
+    "دراسات السوق والمنافسين": "Market and competitor studies",
+    "تطوير المواقع والمتاجر الإلكترونية": "Websites and online stores",
+    "حلول الذكاء الاصطناعي": "AI solutions",
+    "إدارة خدمات تقنية المعلومات": "IT service management",
+    "تصميم البرامج التدريبية": "Training program design",
+  };
+  var BUSY = T.busy;
 
   var log = document.getElementById("log");
   var form = document.getElementById("form");
@@ -40,20 +80,20 @@
     fallback.classList.remove("hide");
   }
   function waLink(summary, route) {
-    var body = "السلام عليكم، هذا ملخص حاجتي من مساعد f3.sa:\n" + summary + (route ? "\nالتوجيه: " + route : "");
+    var body = T.waIntro + summary + (route ? T.waRoute + route : "");
     return WA + "?text=" + encodeURIComponent(body.slice(0, 900));
   }
   function resultCard(d) {
     var card = el("div", "card");
     card.setAttribute("dir", "auto");
-    card.appendChild(el("h2", "", "ملخص حاجتك"));
+    card.appendChild(el("h2", "", T.need));
     card.appendChild(el("p", "", d.summary));
-    card.appendChild(el("h2", "", "التوجيه"));
+    card.appendChild(el("h2", "", T.route));
     var route = "";
-    if (d.fit === "mine" && d.service) { route = d.service; card.appendChild(el("span", "tag", "من خدمات فيصل: " + d.service)); }
-    else if (d.fit === "market") { route = "خارج خدماتي" + (d.market_type ? "، الأنسب: " + d.market_type : ""); card.appendChild(el("span", "tag", route)); }
-    else { route = "تحتاج توضيحاً مع فيصل"; card.appendChild(el("span", "tag", route)); }
-    var a = el("a", "btn wa", "أرسل الملخص لفيصل على واتساب");
+    if (d.fit === "mine" && d.service) { route = EN ? (SERVICE_EN[d.service] || d.service) : d.service; card.appendChild(el("span", "tag", T.mine + route)); }
+    else if (d.fit === "market") { route = T.market + (d.market_type ? T.best + d.market_type : ""); card.appendChild(el("span", "tag", route)); }
+    else { route = T.unclear; card.appendChild(el("span", "tag", route)); }
+    var a = el("a", "btn wa", T.waBtn);
     a.href = waLink(d.summary, route);
     a.rel = "noopener";
     var p = el("p", "");
@@ -95,11 +135,11 @@
     send.disabled = true;
     text.disabled = true;
     try {
-      var body = { messages: messages };
+      var body = { messages: messages, lang: EN ? "en" : "ar" };
       if (session) body.session = session;
       else {
         var token = await getToken();
-        if (!token) { wait.remove(); return stop("تعذّر التحقق من المتصفح. تواصل مع فيصل مباشرة."); }
+        if (!token) { wait.remove(); return stop(T.verify); }
         body.turnstile = token;
       }
       var ctl = new AbortController();
@@ -113,7 +153,7 @@
       messages.push({ role: "assistant", content: d.reply });
       bubble("bot", d.reply);
       if (d.stage === "result") { resultCard(d); form.classList.add("hide"); closed = true; return; }
-      if (d.left === 0) return stop("وصلنا حد الرسائل في هذه المحادثة. تواصل مع فيصل مباشرة ونكمل معك.");
+      if (d.left === 0) return stop(T.limit);
     } catch (e) {
       wait.remove();
       return stop(BUSY);
