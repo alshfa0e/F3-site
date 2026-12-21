@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد f3.sa — فيصل الشهري</title>
+<meta name="description" content="مساعد ذكاء اصطناعي بإشراف فيصل الشهري: اكتب حاجة منشأتك، ويوجّهك للخدمة المناسبة.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://f3-assistant.shataya.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/img/f3-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #0f2742; --brass: #1f6feb; --bg: #ffffff; --paper: #f6f8fb; --text: #1f2933;
+  --muted: #4a5560; --line: #e1e6ee; --line-strong: #9aa7b8; --hover: #eef2f8; --radius: 8px;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--bg); }
+body { min-height: 100vh; color: var(--text); font-family: var(--font); font-size: 1.0625rem; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; display: block; height: 3px; background: var(--ink); box-shadow: 0 1px 0 var(--brass); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(100%, 40rem); margin-inline: auto; padding-inline: 1.25rem; }
+header { padding: 1.5rem 0 0.75rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font-weight: 600; }
+h1 { margin: 1rem 0 0.25rem; color: var(--ink); font-size: 1.55rem; line-height: 1.35; font-weight: 700; }
+.lead { margin: 0; color: var(--muted); }
+.notice { margin: 1rem 0; padding: 0.7rem 0.9rem; background: var(--paper); border: 1px solid var(--line); border-inline-start: 3px solid var(--brass); border-radius: var(--radius); font-size: 0.95rem; color: var(--muted); }
+.log { display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+.msg { max-width: 88%; padding: 0.6rem 0.85rem; border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.bot { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); }
+.msg.me { align-self: flex-end; background: var(--ink); color: #fff; }
+.msg.wait { color: var(--muted); }
+.card { margin: 0.4rem 0; padding: 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; }
+.card h2 { margin: 0 0 0.3rem; font-size: 1rem; color: var(--ink); }
+.card p { margin: 0 0 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tag { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--hover); color: var(--ink); font-size: 0.92rem; font-weight: 600; }
+form { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.5rem 0 0.25rem; }
+textarea { width: 100%; min-height: 5.2rem; padding: 0.7rem 0.85rem; border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; color: inherit; background: #fff; resize: vertical; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.count { color: var(--muted); font-size: 0.9rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0.5rem 1.25rem; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn.line { background: #fff; color: var(--ink); }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.wa { margin-top: 0.3rem; }
+.hide { display: none !important; }
+#ts { margin: 0.4rem 0; }
+footer { margin-top: 2.5rem; padding: 1.25rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+footer a, .notice a { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/f3-mark.svg" alt="" width="32" height="32"><span>فيصل الشهري · <bdi dir="ltr">f3.sa</bdi></span></a>
+    <h1>مساعد توجيه الخدمات</h1>
+    <p class="lead">أنا مساعد ذكاء اصطناعي بإشراف فيصل الشهري. اكتب لي حاجة منشأتك، وأوجّهك للخدمة المناسبة.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice">لا تكتب بيانات شخصية أو بيانات عملاء. المحادثة تُعالَج بخدمة ذكاء اصطناعي خارج المملكة، ولا تُحفظ. <a href="/privacy/#assistant">التفاصيل</a></p>
+
+  <div id="log" class="log" aria-live="polite"></div>
+  <div id="ts"></div>
+
+  <form id="form" autocomplete="off">
+    <label class="hide" for="text">رسالتك</label>
+    <textarea id="text" maxlength="600" placeholder="مثال: عندي مطعم وأبي أعرف ليش المبيعات نازلة" required></textarea>
+    <div class="row">
+      <span id="count" class="count">0 / 600</span>
+      <button id="send" class="btn" type="submit">إرسال</button>
+    </div>
+  </form>
+
+  <div id="fallback" class="hide">
+    <a class="btn wa" href="https://wa.me/966540694040" rel="noopener">تواصل مع فيصل على واتساب</a>
+  </div>
+
+  <noscript>
+    <p class="notice">المساعد يحتاج تفعيل JavaScript. تقدر تتواصل مباشرة:</p>
+    <a class="btn" href="https://wa.me/966540694040">تواصل مع فيصل على واتساب</a>
+  </noscript>
+</main>
+
+<footer>
+  <div class="wrap"><img src="/img/f3-mark.svg" alt="" width="18" height="18" style="vertical-align:-3px;margin-inline-end:6px"><a href="/"><bdi dir="ltr">f3.sa</bdi></a> · 2026 · <a href="/privacy/">الخصوصية</a></div>
+</footer>
+
+<script src="/assistant/app.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=f3TurnstileReady" async defer></script>
+</body>
+</html>
