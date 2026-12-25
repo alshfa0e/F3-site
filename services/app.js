@@ -56,8 +56,6 @@
     setCheck('third', num(third), third === 0 ? 'كل الملفات من الموقع نفسه' : 'من جهات خارجية', third === 0);
     var secure = location.protocol === 'https:';
     setCheck('https', secure ? 'نعم' : 'لا', '', secure);
-    var noCookie = !d.cookie;
-    setCheck('cookie', noCookie ? 'لا توجد' : 'موجودة', '', noCookie);
   }
 
   if (d.readyState === 'complete') setTimeout(selfCheck, 300);
