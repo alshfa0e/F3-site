@@ -260,9 +260,11 @@ footer img{vertical-align:-3px;margin-inline-end:6px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 1rem;border:1px solid var(--line2);border-radius:99px;background:#fff;color:var(--ink);font-size:.9375rem;font-weight:600;text-decoration:none}
 .jump a:hover{border-color:var(--blue)}
 .g{margin-block-start:2.75rem}
-.g>h3{font-size:1.375rem;font-weight:700;line-height:1.5;color:var(--ink)}
+.g>h3{padding-block-end:.5rem;border-bottom:2px solid var(--ink);font-size:1.375rem;font-weight:700;line-height:1.5;color:var(--ink)}
 .g .svc{margin-block-start:.6rem}
-.s{display:grid;gap:.9rem 2.5rem;padding-block:1.4rem 1rem;border-bottom:1px solid var(--line)}
+.g .svc{border-top:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;margin-block-start:1rem}
+.s{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;align-content:start}
+.s-i{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#13294d}
 .s h4{margin:0;font-size:1.1875rem;font-weight:700;line-height:1.5;color:var(--ink)}
 .s-t p{margin-block-start:.15rem;color:var(--muted)}
 .s-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem}
@@ -270,7 +272,7 @@ footer img{vertical-align:-3px;margin-inline-end:6px}
 .s-b .price b{font-size:1.375rem}
 .s-b .price small{display:block;font-size:.875rem;line-height:1.6}
 .s-b .btn{flex:none}
-.svc .s details{margin-block-start:-.35rem}
+.svc .s details{margin-block-start:-.6rem}
 .s details .std{margin-block-start:.9rem;max-width:38rem;font-size:.9375rem;color:var(--muted)}
 .other{display:grid;gap:1rem;margin-block-start:2.75rem;padding:1.5rem 1.25rem;border-radius:var(--r);background:var(--ink);color:#fff}
 .other h3{font-size:1.25rem;font-weight:700;line-height:1.5}
@@ -279,11 +281,12 @@ footer img{vertical-align:-3px;margin-inline-end:6px}
 .other .btn:hover{background:var(--sky);border-color:var(--sky)}
 li.lh{padding-inline-start:0!important}
 li.lh::before{display:none}
+.other .s-i{background:transparent}
 @media (min-width:52rem){
-  .s{grid-template-columns:minmax(0,1fr) 17rem;align-items:start}
-  .s-b{grid-row:1 / span 2;grid-column:2;display:block}
-  .s-b .btn{width:100%;margin-block-start:.75rem}
-  .other{grid-template-columns:1fr auto;align-items:center;padding:1.75rem}
+  .g .svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2.5rem}
+  .s{grid-template-rows:subgrid;grid-row:span 4}
+  .s-b{align-items:end}
+  .other{grid-template-columns:18rem 1fr auto;align-items:center;gap:2rem;padding:1.5rem 1.75rem 1.5rem 2rem}
 }
 /* the page's own check, under the sample report */
 .self{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-block-start:3rem;padding-block-start:2rem;border-top:1px solid var(--line)}
@@ -361,6 +364,7 @@ li.lh::before{display:none}
       <h3 id="g-sites">المواقع والمتاجر</h3>
       <ul class="svc">
         <li class="s">
+          <img class="s-i" src="/img/svc/check-600.webp" srcset="/img/svc/check-600.webp 600w, /img/svc/check.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>الفحص المبدئي للموقع أو المتجر</h4><p>أراجع موقعك أو متجرك وظهورك في خرائط Google، وأسلّمك ثلاث ملاحظات، ومع كل ملاحظة طريقة إصلاحها.</p></div>
           <div class="s-b"><p class="price"><b>عيّنة</b><small>من طريقة عملي</small></p><a class="btn" href="https://store.f3.sa/الفحص-المبدئي-للموقع-أو-المتجر-الإلكتروني/p1779887476" rel="noopener">اطلب الفحص المبدئي<span class="vh">: الفحص المبدئي للموقع أو المتجر</span></a></div>
           <details><summary>التفاصيل<span class="vh">: الفحص المبدئي للموقع أو المتجر</span></summary>
@@ -373,6 +377,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/fix-600.webp" srcset="/img/svc/fix-600.webp 600w, /img/svc/fix.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>إصلاح الموقع أو المتجر</h4><p>أصلح ما يمنع عملاءك من الوصول إليك أو الطلب أو الدفع.</p></div>
           <div class="s-b"><p class="price"><b>900 ريال</b><small>450 عند البدء، و450 بعد التسليم</small></p><a class="btn" href="https://store.f3.sa/إصلاح-المواقع-والمتاجر-الإلكترونية/p1207110773" rel="noopener">ابدأ بدفعة 450 ريالاً<span class="vh">: إصلاح الموقع أو المتجر</span></a></div>
           <details><summary>التفاصيل<span class="vh">: إصلاح الموقع أو المتجر</span></summary>
@@ -388,6 +393,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/design-600.webp" srcset="/img/svc/design-600.webp 600w, /img/svc/design.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>تصميم المواقع والمتاجر الإلكترونية</h4><p>أصمّم وأطوّر موقعاً تعريفياً أو متجراً إلكترونياً جديداً، أو أهيّئ متجرك القائم.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: تصميم المواقع والمتاجر الإلكترونية</span></a></div>
           <details><summary>التفاصيل<span class="vh">: تصميم المواقع والمتاجر الإلكترونية</span></summary>
@@ -400,6 +406,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/care-600.webp" srcset="/img/svc/care-600.webp 600w, /img/svc/care.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>الصيانة والدعم الفني</h4><p>قسم تقنية خارجي لموقعك أو متجرك: رد خلال يوم عمل، وتقرير شهري.</p></div>
           <div class="s-b"><p class="price"><b>299 ريالاً</b><small>عن الشهر الواحد، وتدفع المبلغ كاملاً عند الاشتراك</small></p><a class="btn" href="https://store.f3.sa/صيانة-المواقع-والمتاجر-والدعم-الفني/p1671776887" rel="noopener">اشترك لمدة شهر<span class="vh">: الصيانة والدعم الفني</span></a></div>
           <details><summary>التفاصيل<span class="vh">: الصيانة والدعم الفني</span></summary>
@@ -419,6 +426,7 @@ li.lh::before{display:none}
       <h3 id="g-google">الظهور في Google</h3>
       <ul class="svc">
         <li class="s">
+          <img class="s-i" src="/img/svc/maps-600.webp" srcset="/img/svc/maps-600.webp 600w, /img/svc/maps.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>تحسين الظهور في خرائط Google</h4><p>أراجع ملف نشاطك التجاري وحساباتك في منصات البيع والحجز، وأربط أزرار الطلب والحجز، وأحسّن المحتوى والصور.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: تحسين الظهور في خرائط Google</span></a></div>
           <details><summary>التفاصيل<span class="vh">: تحسين الظهور في خرائط Google</span></summary>
@@ -431,6 +439,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/reviews-600.webp" srcset="/img/svc/reviews-600.webp 600w, /img/svc/reviews.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>بلاغات التعليقات المسيئة في Google</h4><p>أجهّز بلاغ التعليق المخالف وأتابعه، وتدفع فقط عن التعليق الذي يحذفه Google.</p></div>
           <div class="s-b"><p class="price"><b>199 ريالاً</b><small>للتعليق الأول، و99 ريالاً لكل تعليق بعده</small></p><a class="btn" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب بلاغاً<span class="vh">: بلاغات التعليقات المسيئة في Google</span></a></div>
           <details><summary>التفاصيل<span class="vh">: بلاغات التعليقات المسيئة في Google</span></summary>
@@ -447,6 +456,7 @@ li.lh::before{display:none}
       <h3 id="g-data">البيانات والذكاء الاصطناعي</h3>
       <ul class="svc">
         <li class="s">
+          <img class="s-i" src="/img/svc/sales-600.webp" srcset="/img/svc/sales-600.webp 600w, /img/svc/sales.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>تحليل بيانات المبيعات</h4><p>أحوّل بيانات مبيعاتك وبرنامجك المحاسبي إلى قرار تشغيلي واحد في المخزون أو توزيع العاملين أو التسعير أو التدفق النقدي.</p></div>
           <div class="s-b"><p class="price"><b>900 ريال</b><small>450 عند البدء، و450 بعد التسليم</small></p><a class="btn" href="https://store.f3.sa/تحليل-بيانات-المبيعات/p299379574" rel="noopener">ابدأ بدفعة 450 ريالاً<span class="vh">: تحليل بيانات المبيعات</span></a></div>
           <details><summary>التفاصيل<span class="vh">: تحليل بيانات المبيعات</span></summary>
@@ -462,6 +472,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/auto-600.webp" srcset="/img/svc/auto-600.webp 600w, /img/svc/auto.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>أتمتة الأعمال والمساعد الذكي</h4><p>أبني لك مساعداً ذكياً أو أداة أتمتة أو لوحة متابعة، وأربطها بأنظمتك.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: أتمتة الأعمال والمساعد الذكي</span></a></div>
           <details><summary>التفاصيل<span class="vh">: أتمتة الأعمال والمساعد الذكي</span></summary>
@@ -480,6 +491,7 @@ li.lh::before{display:none}
       <h3 id="g-studies">الدراسات والاستشارات</h3>
       <ul class="svc">
         <li class="s">
+          <img class="s-i" src="/img/svc/feasib-600.webp" srcset="/img/svc/feasib-600.webp 600w, /img/svc/feasib.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>دراسة الجدوى</h4><p>دراسة سوقية وفنية ومالية لمشروعك الجديد أو لتوسّعك.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: دراسة الجدوى</span></a></div>
           <details><summary>التفاصيل<span class="vh">: دراسة الجدوى</span></summary>
@@ -492,6 +504,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/market-600.webp" srcset="/img/svc/market-600.webp 600w, /img/svc/market.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>دراسة السوق والمنافسين</h4><p>تقرير موثّق المصادر عن سوقك ومنافسيك وسلوك عملائك.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: دراسة السوق والمنافسين</span></a></div>
           <details><summary>التفاصيل<span class="vh">: دراسة السوق والمنافسين</span></summary>
@@ -504,6 +517,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/growth-600.webp" srcset="/img/svc/growth-600.webp 600w, /img/svc/growth.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>خطة تطوير الأعمال</h4><p>أحدد فرص النمو وعملاءك المستهدفين، وأضع خطة تنفيذ تُقاس بالأرقام.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: خطة تطوير الأعمال</span></a></div>
           <details><summary>التفاصيل<span class="vh">: خطة تطوير الأعمال</span></summary>
@@ -516,6 +530,7 @@ li.lh::before{display:none}
           </details>
         </li>
         <li class="s">
+          <img class="s-i" src="/img/svc/train-600.webp" srcset="/img/svc/train-600.webp 600w, /img/svc/train.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
           <div class="s-t"><h4>تصميم البرامج التدريبية</h4><p>برنامج تعلّم قصير يُنفَّذ ضمن جدول المتدرب اليومي، مع قياس التقدّم.</p></div>
           <div class="s-b"><p class="price"><b>بعرض سعر</b></p><a class="btn line" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر<span class="vh">: تصميم البرامج التدريبية</span></a></div>
           <details><summary>التفاصيل<span class="vh">: تصميم البرامج التدريبية</span></summary>
@@ -529,10 +544,12 @@ li.lh::before{display:none}
       </ul>
     </section>
     <div class="other">
+      <img class="s-i" src="/img/svc/custom-600.webp" srcset="/img/svc/custom-600.webp 600w, /img/svc/custom.webp 1200w" sizes="(min-width:68rem) 30rem, (min-width:52rem) 44vw, calc(100vw - 2.5rem)" width="1200" height="675" alt="" loading="lazy" decoding="async">
       <div><h3>خدمة أخرى</h3><p>اكتب ما تحتاج إليه، وأرسل إليك عرض سعر يحدد النطاق والمدة قبل البدء.</p></div>
       <a class="btn" href="https://store.f3.sa/خدمات-رقمية-حسب-الطلب/p1031956848" rel="noopener">اطلب عرض سعر</a>
     </div>
     <p class="note">تُستخدم بحوث العمليات أداةً مشتركة في هذه الخدمات: كل قرار فيه بدائل وقيود وهدف، مثل توزيع ميزانية أو اختيار موقع أو ترتيب أولويات التنفيذ، يُحسب حساباً ويُعرض مع أساسه الرقمي.</p>
+    <p class="note">الصور في هذا القسم تعبيرية.</p>
   </div>
 </section>
 

@@ -45,7 +45,7 @@
     "دراسة الجدوى": "Feasibility study",
     "دراسة السوق والمنافسين": "Market and competitor study",
     "خطة تطوير الأعمال": "Business development plan",
-    "تصميم البرامج التدريبية": "Training program design",
+    "تصميم البرامج التدريبية": "Training programme design",
   };
   var BUSY = T.busy;
 

@@ -2,10 +2,13 @@
 (function () {
   'use strict';
   var d = document;
+  var EN = d.documentElement.lang === 'en'; // the English home uses the same file
+  function L(ar, en) { return EN ? en : ar; }
   d.documentElement.classList.add('js');
   function $(id) { return d.getElementById(id); }
   function num(n, dec) { return n.toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); }
   function ops(n) { // Arabic number agreement for «عملية»
+    if (EN) return num(n) + (n === 1 ? ' sale' : ' sales');
     var t = n % 100;
     if (n === 0) return 'لا عمليات';
     if (n === 1) return 'عملية واحدة';
@@ -34,12 +37,12 @@
     if (nav) ms = (nav.loadEventEnd || nav.loadEventStart || nav.domContentLoadedEventEnd) - nav.startTime;
     if (ms && ms > 0) {
       var fast = ms < 4000;
-      setCheck('load', num(ms / 1000, 2) + ' ث', fast ? 'أقل من حد 4 ثوانٍ' : 'تجاوز حد 4 ثوانٍ على اتصالك الآن', fast);
+      setCheck('load', num(ms / 1000, 2) + L(' ث', ' s'), fast ? L('أقل من حد 4 ثوانٍ', 'Under the 4-second limit') : L('تجاوز حد 4 ثوانٍ على اتصالك الآن', 'Over the 4-second limit on your connection now'), fast);
       var ruler = $('ruler'), fill = $('ruler-fill');
       if (!fast) ruler.classList.add('warn');
       fill.style.width = Math.max(2, Math.min(100, ms / 40)) + '%';
     } else {
-      setCheck('load', 'غير متاح في هذا المتصفح', '', true);
+      setCheck('load', L('غير متاح في هذا المتصفح', 'Not available in this browser'), '', true);
     }
 
     var bytes = 0, files = 0, third = 0, i, r;
@@ -50,23 +53,24 @@
       files++;
       try { if (new URL(r.name, location.href).origin !== location.origin) third++; } catch (e) { /* skip */ }
     }
-    if (bytes > 0) setCheck('size', num(Math.round(bytes / 1024)) + ' كيلوبايت', 'عدد الملفات: ' + num(files), true);
-    else setCheck('size', 'غير متاح في هذا المتصفح', '', true);
+    if (bytes > 0) setCheck('size', num(Math.round(bytes / 1024)) + L(' كيلوبايت', ' KB'), L('عدد الملفات: ', 'Files: ') + num(files), true);
+    else setCheck('size', L('غير متاح في هذا المتصفح', 'Not available in this browser'), '', true);
 
-    setCheck('third', num(third), third === 0 ? 'كل الملفات من الموقع نفسه' : 'من جهات خارجية', third === 0);
+    setCheck('third', num(third), third === 0 ? L('كل الملفات من الموقع نفسه', 'All files come from this site') : L('من جهات خارجية', 'From other sites'), third === 0);
     var secure = location.protocol === 'https:';
-    setCheck('https', secure ? 'نعم' : 'لا', '', secure);
+    setCheck('https', secure ? L('نعم', 'Yes') : L('لا', 'No'), '', secure);
   }
 
   if (d.readyState === 'complete') setTimeout(selfCheck, 300);
   else window.addEventListener('load', function () { setTimeout(selfCheck, 300); });
 
   /* ---------- 2. peak hours from a sales file ---------- */
-  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var DAYS = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var SEP = L('، ', ', ');
   var ORDER = [6, 0, 1, 2, 3, 4, 5]; // the week as read in Saudi Arabia: Saturday first
   var MAX_BYTES = 15 * 1024 * 1024;
 
-  function hourLabel(h) { var x = h % 12 === 0 ? 12 : h % 12; return x + ' ' + (h < 12 ? 'ص' : 'م'); }
+  function hourLabel(h) { var x = h % 12 === 0 ? 12 : h % 12; return x + ' ' + (h < 12 ? L('ص', 'am') : L('م', 'pm')); }
 
   function digits(s) {
     return String(s).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x0660; })
@@ -181,18 +185,18 @@
         cell = d.createElement('span');
         lvl = grid[i][j] === 0 ? 0 : Math.max(1, Math.ceil(grid[i][j] / max * 4));
         cell.className = 'c' + (lvl ? ' l' + lvl : '');
-        cell.title = DAYS[i] + '، ' + hourLabel(j) + ': ' + num(grid[i][j]);
+        cell.title = DAYS[i] + SEP + hourLabel(j) + ': ' + num(grid[i][j]);
         heat.appendChild(cell);
       }
     }
     var busy = 0, calm = 0;
     for (i = 1; i < 7; i++) { if (dTot[i] > dTot[busy]) busy = i; if (dTot[i] < dTot[calm]) calm = i; }
     var lines = [
-      ['ساعة الذروة', DAYS[topD] + '، ' + hourLabel(topH) + ' (' + ops(max) + ')'],
-      ['أكثر الأيام حركة', DAYS[busy] + ' (' + ops(dTot[busy]) + ')'],
-      ['أهدأ الأيام', DAYS[calm] + ' (' + ops(dTot[calm]) + ')']
+      [L('ساعة الذروة', 'Peak hour'), DAYS[topD] + SEP + hourLabel(topH) + ' (' + ops(max) + ')'],
+      [L('أكثر الأيام حركة', 'Busiest day'), DAYS[busy] + ' (' + ops(dTot[busy]) + ')'],
+      [L('أهدأ الأيام', 'Quietest day'), DAYS[calm] + ' (' + ops(dTot[calm]) + ')']
     ];
-    if (readLine) lines.push(['الصفوف المقروءة', readLine]);
+    if (readLine) lines.push([L('الصفوف المقروءة', 'Rows read'), readLine]);
     facts.textContent = '';
     for (i = 0; i < lines.length; i++) {
       el = d.createElement('li');
@@ -200,13 +204,19 @@
       el.appendChild(b); el.appendChild(d.createTextNode(lines[i][1]));
       facts.appendChild(el);
     }
-    heat.setAttribute('aria-label', title + '. ساعة الذروة: ' + lines[0][1]);
+    heat.setAttribute('aria-label', title + L('. ساعة الذروة: ', '. Peak hour: ') + lines[0][1]);
     $('peak-title').textContent = title;
     $('peak-err').hidden = true;
     $('peak-out').hidden = false;
   }
 
-  var ERR = {
+  var ERR = EN ? {
+    excel: 'This is an Excel file. Save it as CSV, then choose it.',
+    big: 'The file is larger than 15 MB. Export a shorter period, then choose it.',
+    nodate: 'No column in the file has the date and time of each sale. Export the file from your sales system with both.',
+    hijri: 'The dates in the file are Hijri. Export it with Gregorian dates, then choose it.',
+    read: 'The file could not be read. Export it again, then choose it.'
+  } : {
     excel: 'هذا ملف Excel. احفظه بصيغة CSV، ثم اختره.',
     big: 'حجم الملف أكبر من 15 ميغابايت. صدّر ملفاً لفترة أقصر، ثم اختره.',
     nodate: 'لا يوجد في الملف عمود فيه تاريخ العملية ووقتها. صدّر الملف من نظام البيع وفيه تاريخ كل عملية ووقتها.',
@@ -232,13 +242,13 @@
       var out;
       try { out = analyse(String(fr.result)); } catch (e) { return fail('read'); }
       if (out.error) return fail(out.error);
-      show(out.grid, 'أوقات الذروة في ملفك', num(out.read) + ' من ' + num(out.total));
+      show(out.grid, L('أوقات الذروة في ملفك', 'Peak times in your file'), num(out.read) + L(' من ', ' of ') + num(out.total));
     };
     fr.readAsText(f);
     input.value = '';
   });
   if (demo) demo.addEventListener('click', function () {
-    show(demoGrid(), 'أوقات الذروة في البيانات التوضيحية', '');
+    show(demoGrid(), L('أوقات الذروة في البيانات التوضيحية', 'Peak times in the sample data'), '');
   });
 
   window.f3Peak = { analyse: analyse }; // kept for the page's own tests
