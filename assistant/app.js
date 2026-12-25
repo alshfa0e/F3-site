@@ -34,14 +34,17 @@
   };
   // The server always names a service in Arabic; the English page shows its English name.
   var SERVICE_EN = {
-    "قرارات التشغيل من بيانات المنشأة": "Operational decisions from business data",
-    "تطوير الأعمال": "Business development",
-    "تحسين الحضور الرقمي وتهيئة المنصات": "Digital presence and platform setup",
-    "دراسات الجدوى": "Feasibility studies",
-    "دراسات السوق والمنافسين": "Market and competitor studies",
-    "تطوير المواقع والمتاجر الإلكترونية": "Websites and online stores",
-    "حلول الذكاء الاصطناعي": "AI solutions",
-    "إدارة خدمات تقنية المعلومات": "IT service management",
+    "الفحص المبدئي للموقع أو المتجر": "Initial website or store check",
+    "إصلاح الموقع أو المتجر": "Website or store repair",
+    "تصميم المواقع والمتاجر الإلكترونية": "Website and online store design",
+    "الصيانة والدعم الفني": "Maintenance and technical support",
+    "تحسين الظهور في خرائط Google": "Google Maps visibility",
+    "بلاغات التعليقات المسيئة في Google": "Reporting abusive Google reviews",
+    "تحليل بيانات المبيعات": "Sales data analysis",
+    "أتمتة الأعمال والمساعد الذكي": "Business automation and AI assistants",
+    "دراسة الجدوى": "Feasibility study",
+    "دراسة السوق والمنافسين": "Market and competitor study",
+    "خطة تطوير الأعمال": "Business development plan",
     "تصميم البرامج التدريبية": "Training program design",
   };
   var BUSY = T.busy;
