@@ -58,6 +58,7 @@
   var tsToken = null;
   var tsWidget = null;
   var tsWaiters = [];
+  var tsAsked = false;
   var closed = false;
 
   function el(tag, cls, content) {
@@ -113,6 +114,9 @@
         sitekey: SITEKEY,
         action: "assistant",
         appearance: "interaction-only",
+        language: EN ? "en" : "ar",
+        // The check sometimes asks the visitor to tick a box: give them time to do it.
+        "before-interactive-callback": function () { tsAsked = true; },
         callback: function (t) { tsToken = t; tsWaiters.splice(0).forEach(function (f) { f(t); }); },
         "expired-callback": function () { tsToken = null; try { window.turnstile.reset(tsWidget); } catch (e) {} },
         "error-callback": function () { tsToken = null; tsWaiters.splice(0).forEach(function (f) { f(null); }); return true; },
@@ -127,7 +131,10 @@
       var done = false;
       function fin(t) { if (!done) { done = true; if (t) tsToken = null; resolve(t); } }
       tsWaiters.push(fin);
-      setTimeout(function () { fin(null); }, 20000);
+      setTimeout(function () {
+        if (!tsAsked) return fin(null);
+        setTimeout(function () { fin(null); }, 100000);
+      }, 20000);
     });
   }
 
