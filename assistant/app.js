@@ -107,6 +107,7 @@
 
   // Turnstile: one hidden check before the first message.
   window.f3TurnstileReady = function () {
+    if (tsWidget !== null) return;
     try {
       tsWidget = window.turnstile.render("#ts", {
         sitekey: SITEKEY,
@@ -118,13 +119,15 @@
       });
     } catch (e) { tsWidget = null; }
   };
+  // If the check's file finished loading before this one, its own call was missed.
+  if (window.turnstile) window.f3TurnstileReady();
   function getToken() {
     return new Promise(function (resolve) {
       if (tsToken) { var t = tsToken; tsToken = null; return resolve(t); }
       var done = false;
       function fin(t) { if (!done) { done = true; if (t) tsToken = null; resolve(t); } }
       tsWaiters.push(fin);
-      setTimeout(function () { fin(null); }, 12000);
+      setTimeout(function () { fin(null); }, 20000);
     });
   }
 
@@ -171,4 +174,9 @@
     count.textContent = "0 / 600";
     ask(v.slice(0, 600));
   });
+
+  // Arriving from the home page: the visitor already pressed a choice or the send button there.
+  var first = null;
+  try { first = sessionStorage.getItem("f3-ask"); sessionStorage.removeItem("f3-ask"); } catch (e) { first = null; }
+  if (first && first.trim()) ask(first.trim().slice(0, 600));
 })();
