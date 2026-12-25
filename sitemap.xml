@@ -38,4 +38,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/privacy/"/>
   </url>
+  <url>
+    <loc>https://f3.sa/services/ai-agent-company/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://f3.sa/services/ai-agent-company/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/services/ai-agent-company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/services/ai-agent-company/"/>
+  </url>
+  <url>
+    <loc>https://f3.sa/en/services/ai-agent-company/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://f3.sa/services/ai-agent-company/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/services/ai-agent-company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/services/ai-agent-company/"/>
+  </url>
+  <url>
+    <loc>https://f3.sa/services/ai-agent-governance/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://f3.sa/services/ai-agent-governance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/services/ai-agent-governance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/services/ai-agent-governance/"/>
+  </url>
+  <url>
+    <loc>https://f3.sa/en/services/ai-agent-governance/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://f3.sa/services/ai-agent-governance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/services/ai-agent-governance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/services/ai-agent-governance/"/>
+  </url>
+  <url>
+    <loc>https://f3.sa/services/ai-readiness-check/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://f3.sa/services/ai-readiness-check/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/services/ai-readiness-check/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/services/ai-readiness-check/"/>
+  </url>
+  <url>
+    <loc>https://f3.sa/en/services/ai-readiness-check/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://f3.sa/services/ai-readiness-check/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://f3.sa/en/services/ai-readiness-check/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f3.sa/services/ai-readiness-check/"/>
+  </url>
 </urlset>
